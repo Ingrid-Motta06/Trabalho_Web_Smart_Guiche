@@ -15,16 +15,15 @@ export class App {
 
 
 
-  adicionar_fila_espera(nome: string, idadeStr: string, gestante: string, deficiente: string, exames: string) {
-
+  adicionar_fila_espera(nome: string, idadeStr: string, gestante: boolean, deficiente: boolean, exames: boolean) {
     const idade = Number(idadeStr);
 
-    if (idade >= 60 || idade <= 10 || gestante == 'true' || deficiente == 'true') {
+    if (idade >= 60 || idade <= 10 || gestante == true || deficiente == true) {
       this.atendimento_prioritario.push(nome);
       console.log("fila prioritaria")
       console.log(this.atendimento_prioritario);
     }
-    else if (exames == 'true' && idade > 10 && idade < 60 && gestante == 'false' && deficiente == 'false') {
+    else if (exames == true && idade > 10 && idade < 60 && gestante == false && deficiente == false) {
       this.atendimento_exame.push(nome);
       console.log("fila de exames")
       console.log(this.atendimento_exame)
